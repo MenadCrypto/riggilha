@@ -1,0 +1,16 @@
+node_modules
+.next
+.data
+*.log
+.env
+.env.local
+tsconfig.tsbuildinfo
+.DS_Store
+
+# ملفات التسليم والصور — لا تُرفع للمستودع
+.filedrop/
+shots/
+public/files/
+zajel-source.zip
+zajel-code.txt
+zajel-code.pdf
