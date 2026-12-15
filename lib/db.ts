@@ -44,7 +44,7 @@ const sellerSpecs: Omit<Seller, "id" | "passwordHash" | "createdAt">[] = [
   {
     name: "استوديو نون",
     handle: "noonstudio",
-    email: "demo@zajel.app",
+    email: "demo@zajel.example",
     bio: "استوديو عربي متخصص في الهوية البصرية والخطوط العربية. نصنع تصاميم تحمل روح الخط الكوفي.",
     whatsapp: "+966500000001",
     currency: "SAR",
@@ -67,7 +67,7 @@ const sellerSpecs: Omit<Seller, "id" | "passwordHash" | "createdAt">[] = [
   {
     name: "أكاديمية مداد",
     handle: "midadacademy",
-    email: "midad@zajel.app",
+    email: "midad@zajel.example",
     bio: "دورات عربية في التصميم والتسويق، بمحتوى عملي وأمثلة من السوق العربي.",
     whatsapp: "+971500000002",
     currency: "AED",
@@ -90,7 +90,7 @@ const sellerSpecs: Omit<Seller, "id" | "passwordHash" | "createdAt">[] = [
   {
     name: "مختبر الكود",
     handle: "codelab",
-    email: "code@zajel.app",
+    email: "code@zajel.example",
     bio: "أدوات وقوالب برمجية جاهزة للمطوّر العربي. كود نظيف ودعم مباشر.",
     whatsapp: "+201000000003",
     currency: "EGP",
@@ -160,7 +160,7 @@ export function demoAffiliates(): Affiliate[] {
     {
       id: "aff_1",
       name: "سمير بن يوسف",
-      email: "samir@zajel.app",
+      email: "samir@zajel.example",
       passwordHash: hashPassword("zajel1234"),
       code: "MAGHREB10",
       sellerId: null,
@@ -173,7 +173,7 @@ export function demoAffiliates(): Affiliate[] {
     {
       id: "aff_2",
       name: "ياسمين بوزيد",
-      email: "yasmin@zajel.app",
+      email: "yasmin@zajel.example",
       passwordHash: hashPassword("zajel1234"),
       code: "SOUK10",
       sellerId: "seller_1",
@@ -210,7 +210,7 @@ function seed(): DB {
       category: p.category,
       emoji: p.emoji,
       gradient: p.gradient,
-      fileUrl: `https://cdn.zajel.app/files/${p.slug}.zip`,
+      fileUrl: `https://cdn.zajel.example/files/${p.slug}.zip`,
       fileName: `${p.slug}.zip`,
       status: "published",
       sales: p.sales,

@@ -40,7 +40,7 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
           <div>
             <label className="label">رابط المتجر (اختياري)</label>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500">zajel.app/store/</span>
+              <span className="text-xs text-slate-500">zajel.example/store/</span>
               <input name="handle" className="field" placeholder="noonstudio" />
             </div>
           </div>

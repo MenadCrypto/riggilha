@@ -41,7 +41,7 @@ export default async function Invoice({ params }: { params: Promise<{ id: string
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#0a3d33] font-black text-white">ز</span>
               <div>
                 <p className="text-lg font-black leading-tight">{seller.name}</p>
-                <p className="text-[11px] text-slate-500">متجر على منصة زاجل · zajel.app/store/{seller.handle}</p>
+                <p className="text-[11px] text-slate-500">متجر على منصة زاجل · zajel.example/store/{seller.handle}</p>
               </div>
             </div>
             <p className="mt-3 max-w-xs text-[11px] leading-5 text-slate-500">{seller.bio}</p>
@@ -49,7 +49,7 @@ export default async function Invoice({ params }: { params: Promise<{ id: string
           <div className="text-left">
             <p className="text-sm font-black">فاتورة ضريبية مبسطة</p>
             <p className="text-[11px] text-slate-500">Tax Invoice</p>
-            <p className="mt-2 text-cs">{order.number}</p>
+            <p className="mt-2 text-xs">{order.number}</p>
             <p className="text-[11px] text-slate-500">{dateTime(order.createdAt)}</p>
           </div>
         </div>

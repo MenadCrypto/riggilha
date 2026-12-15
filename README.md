@@ -32,7 +32,7 @@ npm start
 | الدور | البريد | كلمة المرور |
 | --- | --- | --- |
 | أدمن | menadlarbi10@gmail.com | menad2026 |
-| بائع | demo@zajel.app | demo1234 |
-| مسوّقة | yasmin@zajel.app | zajel1234 |
+| بائع | demo@zajel.example | demo1234 |
+| مسوّقة | yasmin@zajel.example | zajel1234 |
 
 غيّر كلمات المرور قبل الاستخدام الحقيقي.

@@ -17,7 +17,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         </p>
         <div className="card mt-8 max-w-sm p-4">
           <p className="text-xs font-bold text-mint">حساب تجريبي جاهز</p>
-          <p className="mt-2 font-mono text-xs text-slate-300">demo@zajel.app</p>
+          <p className="mt-2 font-mono text-xs text-slate-300">demo@zajel.example</p>
           <p className="font-mono text-xs text-slate-300">demo1234</p>
         </div>
       </div>

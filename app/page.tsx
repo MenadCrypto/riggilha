@@ -50,7 +50,7 @@ export default function Home() {
                     <span className="h-2.5 w-2.5 rounded-full bg-gold/70" />
                     <span className="h-2.5 w-2.5 rounded-full bg-mint/70" />
                   </div>
-                  <span className="rounded-lg bg-white/5 px-3 py-1 text-[10px] text-slate-400">zajel.app/store/noonstudio</span>
+                  <span className="rounded-lg bg-white/5 px-3 py-1 text-[10px] text-slate-400">zajel.example/store/noonstudio</span>
                 </div>
                 <div className="grid grid-cols-3 gap-3">
                   {[

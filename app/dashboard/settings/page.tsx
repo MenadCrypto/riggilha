@@ -71,7 +71,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
             </div>
             <div>
               <label className="label">رابط المتجر</label>
-              <input value={`zajel.app/store/${seller.handle}`} readOnly className="field text-left opacity-60" dir="ltr" />
+              <input value={`zajel.example/store/${seller.handle}`} readOnly className="field text-left opacity-60" dir="ltr" />
             </div>
             <div>
               <label className="label">نبذة عن المتجر</label>
