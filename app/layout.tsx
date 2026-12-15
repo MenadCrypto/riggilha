@@ -7,6 +7,8 @@ export const metadata: Metadata = {
     "Riggilha منصة عربية لبيع المنتجات الرقمية: متجر جاهز، دفع بمدى وفوري وزين كاش، تسليم فوري على واتساب، وفاتورة ضريبية متوافقة مع الزكاة والضريبة.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">

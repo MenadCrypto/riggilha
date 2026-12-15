@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { cfEnv } from "./cf";
 import type { Seller, SellerVerification } from "./types";
 
 const UPLOAD_DIR = path.join(process.cwd(), ".data", "uploads");
@@ -82,15 +83,25 @@ function extFor(type: string) {
   return "jpg";
 }
 
+/** Store a photo in R2 (Sites) or in .data/uploads (plain Node) and return its public path. */
+async function putUpload(name: string, data: Uint8Array, type: string): Promise<string> {
+  const files = cfEnv()?.FILES;
+  if (files) {
+    await files.put(name, data, { httpMetadata: { contentType: type } });
+  } else {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+    fs.writeFileSync(path.join(UPLOAD_DIR, name), data);
+  }
+  return `/api/uploads/${name}`;
+}
+
 /** Save an uploaded photo under .data/uploads and return its public path. */
 export async function saveUpload(file: File, prefix: string): Promise<string | null> {
   if (!file || file.size === 0) return null;
   if (file.size > MAX_BYTES) throw new Error("حجم الصورة أكبر من ٤ ميغابايت.");
   if (!ALLOWED.includes(file.type)) throw new Error("الصورة يجب أن تكون JPG أو PNG أو WebP.");
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
   const name = `${prefix}_${crypto.randomBytes(8).toString("hex")}.${extFor(file.type)}`;
-  fs.writeFileSync(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));
-  return `/api/uploads/${name}`;
+  return putUpload(name, new Uint8Array(await file.arrayBuffer()), file.type);
 }
 
 /** Save a camera data URL (data:image/jpeg;base64,...) as a photo. */
@@ -99,16 +110,22 @@ export async function saveDataUrl(dataUrl: string, prefix: string): Promise<stri
   if (!match) return null;
   const buffer = Buffer.from(match[2], "base64");
   if (buffer.length > MAX_BYTES) throw new Error("حجم الصورة أكبر من ٤ ميغابايت.");
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
   const name = `${prefix}_${crypto.randomBytes(8).toString("hex")}.${extFor(match[1])}`;
-  fs.writeFileSync(path.join(UPLOAD_DIR, name), buffer);
-  return `/api/uploads/${name}`;
+  return putUpload(name, new Uint8Array(buffer), match[1]);
 }
 
-export function uploadPath(name: string) {
+/** Read a saved photo back. Returns null when the name is bad or the file is missing. */
+export async function readUpload(name: string): Promise<{ body: ReadableStream | Uint8Array; type: string } | null> {
   if (!/^[a-z0-9_]+\.(jpg|png|webp)$/i.test(name)) return null;
+  const files = cfEnv()?.FILES;
+  if (files) {
+    const obj = await files.get(name);
+    if (!obj) return null;
+    return { body: obj.body, type: obj.httpMetadata?.contentType ?? contentType(name) };
+  }
   const full = path.join(UPLOAD_DIR, name);
-  return fs.existsSync(full) ? full : null;
+  if (!fs.existsSync(full)) return null;
+  return { body: new Uint8Array(fs.readFileSync(full)), type: contentType(name) };
 }
 
 export function contentType(name: string) {

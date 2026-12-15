@@ -7,7 +7,7 @@ import { date, money, statusLabel } from "@/lib/format";
 
 export default async function Library() {
   const ids = await purchaseIds();
-  const db = readDB();
+  const db = await readDB();
   const orders = ids
     .map((id) => db.orders.find((o) => o.id === id))
     .filter(Boolean)

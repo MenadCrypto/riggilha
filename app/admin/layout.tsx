@@ -16,7 +16,7 @@ const links = [
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
-  const settings = readDB().settings;
+  const settings = (await readDB()).settings;
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">

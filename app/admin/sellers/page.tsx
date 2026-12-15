@@ -12,7 +12,7 @@ export default async function AdminSellers({
 }) {
   await requireAdmin();
   const { saved, q } = await searchParams;
-  const db = readDB();
+  const db = await readDB();
   const paid = db.orders.filter((o) => o.status === "paid");
   const term = (q ?? "").trim().toLowerCase();
 

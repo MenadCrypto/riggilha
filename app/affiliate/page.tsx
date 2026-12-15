@@ -13,7 +13,7 @@ export default async function AffiliateLanding({
   const { error } = await searchParams;
   const affiliate = await currentAffiliate();
   const seller = await currentSeller();
-  const { settings } = readDB();
+  const { settings } = await readDB();
 
   return (
     <div>

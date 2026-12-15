@@ -6,7 +6,7 @@ import { date, methodLabel, money, monthName, num, statusLabel } from "@/lib/for
 
 export default async function Overview() {
   const seller = await requireSeller();
-  const db = readDB();
+  const db = await readDB();
   const products = db.products.filter((p) => p.sellerId === seller.id);
   const orders = db.orders.filter((o) => o.sellerId === seller.id);
   const paid = orders.filter((o) => o.status === "paid");

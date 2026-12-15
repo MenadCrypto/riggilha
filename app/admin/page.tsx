@@ -7,7 +7,7 @@ import type { Currency } from "@/lib/types";
 
 export default async function AdminOverview() {
   await requireAdmin();
-  const db = readDB();
+  const db = await readDB();
   const stores = db.sellers.filter((s) => s.role !== "admin");
   const paid = db.orders.filter((o) => o.status === "paid");
   const pending = db.orders.filter((o) => o.status === "pending");

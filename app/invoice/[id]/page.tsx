@@ -7,7 +7,7 @@ import { zatcaQrPayload } from "@/lib/zatca";
 
 export default async function Invoice({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const db = readDB();
+  const db = await readDB();
   const order = db.orders.find((o) => o.id === id);
   if (!order) notFound();
   const product = db.products.find((p) => p.id === order.productId)!;

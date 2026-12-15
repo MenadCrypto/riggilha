@@ -46,7 +46,7 @@ export async function currentSeller(): Promise<Seller | null> {
   if (!raw) return null;
   const [id, signature] = raw.split(".");
   if (!id || !signature || sign(id) !== signature) return null;
-  return readDB().sellers.find((s) => s.id === id) ?? null;
+  return (await readDB()).sellers.find((s) => s.id === id) ?? null;
 }
 
 export async function requireSeller(): Promise<Seller> {
@@ -70,7 +70,7 @@ export async function currentAffiliate(): Promise<Affiliate | null> {
   if (!raw) return null;
   const [id, signature] = raw.split(".");
   if (!id || !signature || sign(id) !== signature) return null;
-  return readDB().affiliates.find((a) => a.id === id) ?? null;
+  return (await readDB()).affiliates.find((a) => a.id === id) ?? null;
 }
 
 export async function requireAffiliate(): Promise<Affiliate> {

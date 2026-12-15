@@ -13,7 +13,7 @@ export default async function SellerAffiliates({
 }) {
   const seller = await requireSeller();
   const { saved, error } = await searchParams;
-  const db = readDB();
+  const db = await readDB();
   const base = await publicBaseUrl();
   const affiliates = db.affiliates.filter((a) => a.sellerId === seller.id);
   const products = db.products.filter((p) => p.sellerId === seller.id && p.status === "published");

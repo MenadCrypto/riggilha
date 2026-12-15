@@ -7,7 +7,7 @@ import { money, num } from "@/lib/format";
 
 export default async function ProductsPage() {
   const seller = await requireSeller();
-  const products = readDB().products.filter((p) => p.sellerId === seller.id);
+  const products = (await readDB()).products.filter((p) => p.sellerId === seller.id);
 
   return (
     <div>

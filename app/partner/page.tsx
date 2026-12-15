@@ -9,7 +9,7 @@ import { publicBaseUrl } from "@/lib/payments";
 
 export default async function PartnerDashboard() {
   const affiliate = await requireAffiliate();
-  const db = readDB();
+  const db = await readDB();
   const seller = affiliate.sellerId ? db.sellers.find((s) => s.id === affiliate.sellerId) : null;
   const percent = affiliate.percent ?? db.settings.affiliateCommission;
 

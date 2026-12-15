@@ -20,7 +20,7 @@ export default async function AdminVerifications({
 }) {
   await requireAdmin();
   const { saved } = await searchParams;
-  const db = readDB();
+  const db = await readDB();
   const sellers = db.sellers.filter((s) => s.role !== "admin");
   const pending = sellers.filter((s) => s.verification.status === "pending");
   const reviewed = sellers.filter((s) => s.verification.status === "approved" || s.verification.status === "rejected");

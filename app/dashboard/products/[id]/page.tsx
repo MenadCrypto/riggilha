@@ -8,7 +8,7 @@ import { readDB } from "@/lib/db";
 export default async function EditProduct({ params }: { params: Promise<{ id: string }> }) {
   const seller = await requireSeller();
   const { id } = await params;
-  const product = readDB().products.find((p) => p.id === id && p.sellerId === seller.id);
+  const product = (await readDB()).products.find((p) => p.id === id && p.sellerId === seller.id);
   if (!product) notFound();
 
   return (

@@ -7,7 +7,7 @@ import { date, usd } from "@/lib/format";
 export default async function Settings({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const seller = await requireSeller();
   const { saved } = await searchParams;
-  const { settings } = readDB();
+  const { settings } = await readDB();
   const onSubscription = seller.billingPlan === "subscription";
 
   return (

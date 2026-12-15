@@ -6,7 +6,7 @@ import { num } from "@/lib/format";
 
 export default async function StorePage({ params }: { params: Promise<{ handle: string }> }) {
   const { handle } = await params;
-  const db = readDB();
+  const db = await readDB();
   const seller = db.sellers.find((s) => s.handle === handle);
   if (!seller) notFound();
   const products = db.products.filter((p) => p.sellerId === seller.id && p.status === "published");

@@ -17,7 +17,7 @@ export default async function Checkout({
   const { id } = await params;
   const { error, ref } = await searchParams;
   const refCode = (ref ?? "").trim().toUpperCase();
-  const db = readDB();
+  const db = await readDB();
   const product = db.products.find((p) => p.id === id);
   if (!product) notFound();
   const seller = db.sellers.find((s) => s.id === product.sellerId)!;

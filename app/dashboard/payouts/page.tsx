@@ -5,7 +5,7 @@ import { date, methodLabel, money, num } from "@/lib/format";
 
 export default async function Payouts() {
   const seller = await requireSeller();
-  const db = readDB();
+  const db = await readDB();
   const paid = db.orders.filter((o) => o.sellerId === seller.id && o.status === "paid");
   const gross = paid.reduce((s, o) => s + o.amount, 0);
   const affiliateCut = paid.reduce((s, o) => s + (o.affiliateEarning ?? 0), 0);

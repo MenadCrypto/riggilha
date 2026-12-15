@@ -1,6 +1,5 @@
-import fs from "node:fs";
 import { currentAffiliate, currentSeller } from "@/lib/auth";
-import { contentType, uploadPath } from "@/lib/verify";
+import { readUpload } from "@/lib/verify";
 
 /**
  * Serve verification photos. Only a signed-in seller or admin can read them:
@@ -12,13 +11,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
   if (!seller && !affiliate) return new Response("غير مسموح", { status: 401 });
 
   const { file } = await params;
-  const full = uploadPath(file);
-  if (!full) return new Response("غير موجود", { status: 404 });
+  const photo = await readUpload(file);
+  if (!photo) return new Response("غير موجود", { status: 404 });
 
-  const body = fs.readFileSync(full);
-  return new Response(new Uint8Array(body), {
+  return new Response(photo.body as BodyInit, {
     headers: {
-      "content-type": contentType(file),
+      "content-type": photo.type,
       "cache-control": "private, max-age=60",
     },
   });

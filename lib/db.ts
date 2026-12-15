@@ -1,11 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { hashPassword } from "./auth";
+import { cfEnv, type D1 } from "./cf";
 import { emptyVerification } from "./verify";
 import type { Affiliate, DB, PlatformSettings, Product, Seller, SellerVerification } from "./types";
 
+// On Freebuff Sites the whole database is one JSON row in D1 (table kv).
+// On a plain Node server it stays a file in .data/db.json.
 const DIR = path.join(process.cwd(), ".data");
 const FILE = path.join(DIR, "db.json");
+const ROW_KEY = "db";
+let schemaReady: Promise<unknown> | null = null;
 
 /** Owner account. Created once, when the data file has no admin yet. */
 const ADMIN_EMAIL = "menadlarbi10@gmail.com";
@@ -376,32 +381,75 @@ function normalize(db: DB): boolean {
   return changed;
 }
 
-export function readDB(): DB {
+function ensureSchema(d1: D1) {
+  if (!schemaReady) {
+    schemaReady = d1
+      .prepare("CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+      .run()
+      .catch((err) => {
+        schemaReady = null;
+        throw err;
+      });
+  }
+  return schemaReady;
+}
+
+async function readRaw(d1: D1 | undefined): Promise<string | null> {
+  if (d1) {
+    await ensureSchema(d1);
+    const row = await d1.prepare("SELECT value FROM kv WHERE key = ?").bind(ROW_KEY).first<{ value: string }>();
+    return row?.value ?? null;
+  }
   try {
-    if (fs.existsSync(FILE)) {
-      const db = JSON.parse(fs.readFileSync(FILE, "utf8")) as DB;
+    return fs.existsSync(FILE) ? fs.readFileSync(FILE, "utf8") : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeRaw(d1: D1 | undefined, value: string) {
+  if (d1) {
+    await ensureSchema(d1);
+    await d1
+      .prepare("INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+      .bind(ROW_KEY, value)
+      .run();
+    return;
+  }
+  fs.mkdirSync(DIR, { recursive: true });
+  fs.writeFileSync(FILE, value, "utf8");
+}
+
+export async function readDB(): Promise<DB> {
+  const d1 = cfEnv()?.DB;
+  const raw = await readRaw(d1);
+  if (raw) {
+    let db: DB | null = null;
+    try {
+      db = JSON.parse(raw) as DB;
+    } catch {
+      db = null;
+    }
+    if (db) {
       const changed = normalize(db);
-      if (changed) writeDB(db);
+      if (changed) await writeDB(db);
       return db;
     }
-  } catch {
-    /* rebuild below */
   }
   const db = seed();
   normalize(db);
-  writeDB(db);
+  await writeDB(db);
   return db;
 }
 
-export function writeDB(db: DB) {
-  fs.mkdirSync(DIR, { recursive: true });
-  fs.writeFileSync(FILE, JSON.stringify(db, null, 2), "utf8");
+export async function writeDB(db: DB) {
+  await writeRaw(cfEnv()?.DB, JSON.stringify(db, null, 2));
 }
 
-export function updateDB(fn: (db: DB) => void): DB {
-  const db = readDB();
+export async function updateDB(fn: (db: DB) => void): Promise<DB> {
+  const db = await readDB();
   fn(db);
-  writeDB(db);
+  await writeDB(db);
   return db;
 }
 

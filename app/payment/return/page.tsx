@@ -11,7 +11,7 @@ export default async function PaymentReturn({
   searchParams: Promise<{ order?: string; tap_id?: string }>;
 }) {
   const { order: orderId, tap_id: chargeId } = await searchParams;
-  const db = readDB();
+  const db = await readDB();
   const order = orderId ? db.orders.find((o) => o.id === orderId) : undefined;
 
   if (order && order.status === "paid") redirect(`/receipt/${order.id}`);

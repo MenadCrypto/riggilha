@@ -8,7 +8,7 @@ import { date, methodLabel, money, statusLabel } from "@/lib/format";
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const seller = await requireSeller();
   const { status } = await searchParams;
-  const db = readDB();
+  const db = await readDB();
   const all = db.orders.filter((o) => o.sellerId === seller.id);
   const orders = status ? all.filter((o) => o.status === status) : all;
   const counts = {

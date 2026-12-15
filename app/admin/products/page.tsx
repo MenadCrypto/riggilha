@@ -12,7 +12,7 @@ export default async function AdminProducts({
 }) {
   await requireAdmin();
   const { q, status } = await searchParams;
-  const db = readDB();
+  const db = await readDB();
   const term = (q ?? "").trim().toLowerCase();
 
   const products = db.products

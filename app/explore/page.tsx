@@ -10,7 +10,7 @@ export default async function Explore({
   searchParams: Promise<{ q?: string; cat?: string }>;
 }) {
   const { q = "", cat = "" } = await searchParams;
-  const db = readDB();
+  const db = await readDB();
   const sellers = new Map(db.sellers.map((s) => [s.id, s]));
 
   let products = db.products.filter((p) => p.status === "published");
@@ -47,10 +47,11 @@ export default async function Explore({
             الكل
           </Link>
           {CATEGORIES.map((c) => (
-            <Link 
-               key={c}
-                href={`/explore?cat=${encodeURIComponent(c)}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
-               className={`chip ${cat === c ? "border-mint/50 text-mint" : ""}}>
+            <Link
+              key={c}
+              href={`/explore?cat=${encodeURIComponent(c)}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
+              className={`chip ${cat === c ? "border-mint/50 text-mint" : ""}`}
+            >
               {c}
             </Link>
           ))}

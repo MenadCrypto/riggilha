@@ -7,7 +7,7 @@ import { date, money, num } from "@/lib/format";
 
 export default async function AdminAffiliates() {
   await requireAdmin();
-  const db = readDB();
+  const db = await readDB();
   const platform = db.affiliates.filter((a) => a.sellerId === null);
   const store = db.affiliates.filter((a) => a.sellerId !== null);
   const totalSales = db.affiliates.reduce((s, a) => s + a.sales, 0);

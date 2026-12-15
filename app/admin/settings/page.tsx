@@ -18,7 +18,7 @@ export default async function AdminSettings({
 }) {
   const admin = await requireAdmin();
   const { saved, error } = await searchParams;
-  const { settings } = readDB();
+  const { settings } = await readDB();
   const tap = paymentsConfigured();
   const mail = emailEnabled();
 

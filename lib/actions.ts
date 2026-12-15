@@ -37,7 +37,7 @@ export async function signupAction(fd: FormData) {
   if (!name || !email || password.length < 6) {
     redirect("/signup?error=1");
   }
-  const db = readDB();
+  const db = await readDB();
   if (db.sellers.some((s) => s.email === email)) redirect("/signup?error=email");
 
   const id = uid("seller");
@@ -46,7 +46,7 @@ export async function signupAction(fd: FormData) {
   let i = 1;
   while (db.sellers.some((s) => s.handle === handle)) handle = `${baseHandle}${i++}`;
 
-  updateDB((d) => {
+  await updateDB((d) => {
     d.sellers.push({
       id,
       name,
@@ -81,7 +81,7 @@ export async function signupAction(fd: FormData) {
 export async function loginAction(fd: FormData) {
   const email = str(fd, "email").toLowerCase();
   const password = str(fd, "password");
-  const db = readDB();
+  const db = await readDB();
   const seller = db.sellers.find((s) => s.email === email);
   if (seller && verifyPassword(password, seller.passwordHash)) {
     if (seller.status === "suspended") redirect("/login?error=suspended");
@@ -129,12 +129,12 @@ export async function createProductAction(fd: FormData) {
   const seller = await requireSeller();
   const data = productPayload(fd);
   if (!data.title) redirect("/dashboard/products/new?error=1");
-  const db = readDB();
+  const db = await readDB();
   const base = slugify(data.title);
   let slug = base;
   let i = 1;
   while (db.products.some((p) => p.slug === slug)) slug = `${base}-${i++}`;
-  updateDB((d) => {
+  await updateDB((d) => {
     d.products.unshift({
       ...data,
       id: uid("prod"),
@@ -157,7 +157,7 @@ export async function updateProductAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
   const data = productPayload(fd);
-  updateDB((d) => {
+  await updateDB((d) => {
     const p = d.products.find((x) => x.id === id && x.sellerId === seller.id);
     if (p) Object.assign(p, data);
   });
@@ -168,7 +168,7 @@ export async function updateProductAction(fd: FormData) {
 export async function toggleProductAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     const p = d.products.find((x) => x.id === id && x.sellerId === seller.id);
     if (p) p.status = p.status === "published" ? "draft" : "published";
   });
@@ -178,7 +178,7 @@ export async function toggleProductAction(fd: FormData) {
 export async function deleteProductAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     d.products = d.products.filter((p) => !(p.id === id && p.sellerId === seller.id));
   });
   revalidatePath("/dashboard/products");
@@ -192,7 +192,7 @@ export async function createDiscountAction(fd: FormData) {
   const percent = Math.min(90, Math.max(1, Number(str(fd, "percent")) || 10));
   const maxUses = Math.max(1, Number(str(fd, "maxUses")) || 100);
   if (!code) redirect("/dashboard/discounts?error=1");
-  updateDB((d) => {
+  await updateDB((d) => {
     d.discounts.unshift({
       id: uid("disc"),
       sellerId: seller.id,
@@ -210,7 +210,7 @@ export async function createDiscountAction(fd: FormData) {
 export async function toggleDiscountAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     const x = d.discounts.find((v) => v.id === id && v.sellerId === seller.id);
     if (x) x.active = !x.active;
   });
@@ -220,7 +220,7 @@ export async function toggleDiscountAction(fd: FormData) {
 export async function deleteDiscountAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     d.discounts = d.discounts.filter((v) => !(v.id === id && v.sellerId === seller.id));
   });
   revalidatePath("/dashboard/discounts");
@@ -230,7 +230,7 @@ export async function deleteDiscountAction(fd: FormData) {
 
 export async function saveSettingsAction(fd: FormData) {
   const seller = await requireSeller();
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === seller.id);
     if (!s) return;
     s.name = str(fd, "name") || s.name;
@@ -253,7 +253,7 @@ const codeUntil = () => new Date(Date.now() + CODE_MINUTES * 60 * 1000).toISOStr
 export async function sendEmailCodeAction() {
   const seller = await requireSeller();
   const code = sixDigits();
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === seller.id);
     if (!s) return;
     s.emailCode = code;
@@ -269,7 +269,7 @@ export async function verifyEmailAction(fd: FormData) {
   if (!codeValid(code, seller.emailCode, seller.emailCodeUntil)) {
     redirect("/dashboard/verify?error=email");
   }
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === seller.id);
     if (!s) return;
     s.emailVerified = true;
@@ -286,7 +286,7 @@ export async function sendPhoneCodeAction(fd: FormData) {
   const phone = normalizePhone(str(fd, "phone"));
   if (phone.replace(/\D/g, "").length < 8) redirect("/dashboard/verify?error=phone");
   const code = sixDigits();
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === seller.id);
     if (!s) return;
     s.phone = phone;
@@ -303,7 +303,7 @@ export async function verifyPhoneAction(fd: FormData) {
   if (!codeValid(code, seller.phoneCode, seller.phoneCodeUntil)) {
     redirect("/dashboard/verify?error=phone");
   }
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === seller.id);
     if (!s) return;
     s.phoneVerified = true;
@@ -338,11 +338,11 @@ export async function submitVerificationAction(fd: FormData) {
           ? await saveDataUrl(selfieData, `${seller.id}_face`)
           : null;
 
-    const current = readDB().sellers.find((x) => x.id === seller.id);
+    const current = (await readDB()).sellers.find((x) => x.id === seller.id);
     if (!docFront && !current?.verification.docFront) redirect("/dashboard/verify?error=files");
     if (!selfie && !current?.verification.selfie) redirect("/dashboard/verify?error=files");
 
-    updateDB((d) => {
+    await updateDB((d) => {
       const s = d.sellers.find((x) => x.id === seller.id);
       if (!s) return;
       s.verification = {
@@ -374,7 +374,7 @@ export async function reviewVerificationAction(fd: FormData) {
   const id = str(fd, "id");
   const decision = str(fd, "decision") === "approve" ? "approved" : "rejected";
   const note = str(fd, "note");
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === id);
     if (!s) return;
     s.verification.status = decision;
@@ -394,7 +394,7 @@ export async function changePlanAction(fd: FormData) {
   const plan = str(fd, "plan") === "subscription" ? "subscription" : "commission";
   const period = (["monthly", "halfYear", "yearly"] as const).find((p) => p === str(fd, "period"));
 
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === seller.id);
     if (!s) return;
     if (plan === "commission") {
@@ -421,8 +421,8 @@ export async function changePlanAction(fd: FormData) {
 
 export async function checkoutAction(fd: FormData) {
   const productId = str(fd, "productId");
-  const db = readDB();
-  const product = readDB().products.find((p) => p.id === productId);
+  const db = await readDB();
+  const product = (await readDB()).products.find((p) => p.id === productId);
   if (!product) redirect("/explore");
   const seller = db.sellers.find((s) => s.id === product.sellerId);
   if (!seller) redirect("/explore");
@@ -453,7 +453,7 @@ export async function checkoutAction(fd: FormData) {
   const orderId = uid("order");
   const number = `ZJ-${Math.floor(10000 + Math.random() * 89999)}`;
 
-  updateDB((d) => {
+  await updateDB((d) => {
     d.orders.unshift({
       id: orderId,
       number,
@@ -504,7 +504,7 @@ export async function checkoutAction(fd: FormData) {
 export async function markOrderPaidAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
-  const order = readDB().orders.find((o) => o.id === id && o.sellerId === seller.id);
+  const order = (await readDB()).orders.find((o) => o.id === id && o.sellerId === seller.id);
   if (order && order.status === "pending") {
     await fulfilOrder(order.id);
   }
@@ -514,7 +514,7 @@ export async function markOrderPaidAction(fd: FormData) {
 export async function refundOrderAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     const o = d.orders.find((x) => x.id === id && x.sellerId === seller.id);
     if (o && o.status === "paid") o.status = "refunded";
   });
@@ -526,7 +526,7 @@ export async function refundOrderAction(fd: FormData) {
 export async function setSellerStatusAction(fd: FormData) {
   const admin = await requireAdmin();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === id);
     if (!s || s.id === admin.id) return;
     s.status = s.status === "suspended" ? "active" : "suspended";
@@ -538,7 +538,7 @@ export async function setSellerCommissionAction(fd: FormData) {
   await requireAdmin();
   const id = str(fd, "id");
   const commission = Math.min(50, Math.max(0, Number(str(fd, "commission")) || 0));
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === id);
     if (s) s.commission = commission;
   });
@@ -549,7 +549,7 @@ export async function setSellerCommissionAction(fd: FormData) {
 export async function adminToggleProductAction(fd: FormData) {
   await requireAdmin();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     const p = d.products.find((x) => x.id === id);
     if (p) p.status = p.status === "published" ? "draft" : "published";
   });
@@ -560,7 +560,7 @@ export async function adminToggleProductAction(fd: FormData) {
 export async function adminDeleteProductAction(fd: FormData) {
   await requireAdmin();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     d.products = d.products.filter((p) => p.id !== id);
   });
   revalidatePath("/admin/products");
@@ -570,7 +570,7 @@ export async function adminDeleteProductAction(fd: FormData) {
 export async function adminMarkPaidAction(fd: FormData) {
   await requireAdmin();
   const id = str(fd, "id");
-  const order = readDB().orders.find((o) => o.id === id);
+  const order = (await readDB()).orders.find((o) => o.id === id);
   if (order && order.status === "pending") await fulfilOrder(order.id);
   revalidatePath("/admin/orders");
 }
@@ -578,7 +578,7 @@ export async function adminMarkPaidAction(fd: FormData) {
 export async function adminRefundAction(fd: FormData) {
   await requireAdmin();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     const o = d.orders.find((x) => x.id === id);
     if (o && o.status === "paid") o.status = "refunded";
   });
@@ -587,7 +587,7 @@ export async function adminRefundAction(fd: FormData) {
 
 export async function savePlatformSettingsAction(fd: FormData) {
   await requireAdmin();
-  updateDB((d) => {
+  await updateDB((d) => {
     d.settings.ownerName = str(fd, "ownerName") || d.settings.ownerName;
     d.settings.contactEmail = str(fd, "contactEmail") || d.settings.contactEmail;
     d.settings.contactWhatsapp = str(fd, "contactWhatsapp") || d.settings.contactWhatsapp;
@@ -619,12 +619,12 @@ export async function joinAffiliateAction(fd: FormData) {
   const email = str(fd, "email").toLowerCase();
   const password = str(fd, "password");
   if (!name || !email || password.length < 6) redirect("/affiliate?error=fields");
-  const db = readDB();
+  const db = await readDB();
   if (db.affiliates.some((a) => a.email === email) || db.sellers.some((s) => s.email === email)) {
     redirect("/affiliate?error=exists");
   }
   const id = uid("aff");
-  updateDB((d) => {
+  await updateDB((d) => {
     d.affiliates.unshift({
       id,
       name,
@@ -647,7 +647,7 @@ export async function joinAffiliateAction(fd: FormData) {
 export async function saveAffiliateProgramAction(fd: FormData) {
   const seller = await requireSeller();
   const percent = Math.min(50, Math.max(1, Number(str(fd, "percent")) || 10));
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === seller.id);
     if (!s) return;
     s.affiliateEnabled = str(fd, "enabled") === "on";
@@ -665,11 +665,11 @@ export async function addAffiliateAction(fd: FormData) {
   const password = str(fd, "password");
   const percent = Math.min(50, Math.max(1, Number(str(fd, "percent")) || seller.affiliatePercent));
   if (!name || !email || password.length < 6) redirect("/dashboard/affiliates?error=fields");
-  const db = readDB();
+  const db = await readDB();
   const taken =
     db.affiliates.some((a) => a.email === email) || db.sellers.some((s) => s.email === email);
   if (taken) redirect("/dashboard/affiliates?error=exists");
-  updateDB((d) => {
+  await updateDB((d) => {
     d.affiliates.unshift({
       id: uid("aff"),
       name,
@@ -691,7 +691,7 @@ export async function addAffiliateAction(fd: FormData) {
 export async function toggleAffiliateAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     const a = d.affiliates.find(
       (x) => x.id === id && (x.sellerId === seller.id || seller.role === "admin"),
     );
@@ -704,7 +704,7 @@ export async function toggleAffiliateAction(fd: FormData) {
 export async function deleteAffiliateAction(fd: FormData) {
   const seller = await requireSeller();
   const id = str(fd, "id");
-  updateDB((d) => {
+  await updateDB((d) => {
     d.affiliates = d.affiliates.filter(
       (x) => !(x.id === id && (x.sellerId === seller.id || seller.role === "admin")),
     );
@@ -721,7 +721,7 @@ export async function changePasswordAction(fd: FormData) {
   if (!verifyPassword(current, seller.passwordHash)) redirect("/admin/settings?error=current");
   if (next.length < 8) redirect("/admin/settings?error=short");
   if (next !== confirm) redirect("/admin/settings?error=match");
-  updateDB((d) => {
+  await updateDB((d) => {
     const s = d.sellers.find((x) => x.id === seller.id);
     if (s) s.passwordHash = hashPassword(next);
   });

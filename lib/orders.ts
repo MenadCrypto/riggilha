@@ -7,14 +7,14 @@ import { publicBaseUrl } from "./payments";
  * Safe to call twice: only a pending order is fulfilled.
  */
 export async function fulfilOrder(orderId: string): Promise<boolean> {
-  const db = readDB();
+  const db = await readDB();
   const order = db.orders.find((o) => o.id === orderId);
   if (!order || order.status !== "pending") return false;
   const product = db.products.find((p) => p.id === order.productId) ?? null;
   const seller = db.sellers.find((s) => s.id === order.sellerId) ?? null;
 
   let changed = false;
-  updateDB((d) => {
+  await updateDB((d) => {
     const o = d.orders.find((x) => x.id === orderId);
     if (!o || o.status !== "pending") return;
     o.status = "paid";

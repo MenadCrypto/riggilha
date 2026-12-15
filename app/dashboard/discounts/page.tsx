@@ -6,7 +6,7 @@ import { date, num } from "@/lib/format";
 
 export default async function Discounts() {
   const seller = await requireSeller();
-  const discounts = readDB().discounts.filter((d) => d.sellerId === seller.id);
+  const discounts = (await readDB()).discounts.filter((d) => d.sellerId === seller.id);
 
   return (
     <div>

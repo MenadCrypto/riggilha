@@ -16,7 +16,7 @@ export default async function ProductPage({
   const { slug } = await params;
   const { ref } = await searchParams;
   const refCode = (ref ?? "").trim().toUpperCase();
-  const db = readDB();
+  const db = await readDB();
   const product = db.products.find((p) => p.slug === slug);
   if (!product) notFound();
   const seller = db.sellers.find((s) => s.id === product.sellerId)!;

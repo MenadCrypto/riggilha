@@ -5,8 +5,8 @@ import { Badge, Logo } from "@/components/ui";
 import { readDB } from "@/lib/db";
 import { money, usd } from "@/lib/format";
 
-export default function Home() {
-  const db = readDB();
+export default async function Home() {
+  const db = await readDB();
   const featured = db.products.filter((p) => p.status === "published").slice(0, 4);
   const topSellers = db.sellers.slice(0, 3);
 
