@@ -53,7 +53,7 @@ export async function signupAction(fd: FormData) {
       email,
       handle,
       passwordHash: hashPassword(password),
-      bio: "بائع جديد على زاجل.",
+      bio: "بائع جديد على Riggilha.",
       whatsapp: "",
       currency: db.settings.defaultCurrency,
       vatEnabled: false,

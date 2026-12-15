@@ -2,7 +2,7 @@ import { money } from "./format";
 import type { Order, Product, Seller } from "./types";
 
 const KEY = process.env.RESEND_API_KEY;
-const FROM = process.env.EMAIL_FROM ?? "زاجل <onboarding@resend.dev>";
+const FROM = process.env.EMAIL_FROM ?? "Riggilha <onboarding@resend.dev>";
 
 export function emailEnabled(): boolean {
   return Boolean(KEY);
@@ -21,7 +21,7 @@ export async function sendVerificationEmail(email: string, code: string): Promis
 <html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>رمز التفعيل</title></head>
 <body style="margin:0;padding:24px;background:#0b1120;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#e2e8f0">
 <div style="max-width:520px;margin:0 auto;background:#111a2e;border:1px solid #1f2b45;border-radius:20px;padding:28px">
-  <p style="margin:0 0 6px;font-size:13px;color:#26d0a3;font-weight:700">زاجل</p>
+  <p style="margin:0 0 6px;font-size:13px;color:#26d0a3;font-weight:700">Riggilha</p>
   <h1 style="margin:0 0 10px;font-size:20px;color:#ffffff">رمز تفعيل بريدك</h1>
   <p style="margin:0 0 18px;font-size:14px;line-height:24px;color:#94a3b8">أدخل هذا الرمز في صفحة التحقق. صالح ١٥ دقيقة.</p>
   <p style="margin:0 0 18px;font-family:monospace;font-size:30px;letter-spacing:8px;font-weight:800;color:#26d0a3">${esc(code)}</p>
@@ -32,7 +32,7 @@ export async function sendVerificationEmail(email: string, code: string): Promis
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [email], subject: "رمز تفعيل بريدك في زاجل", html }),
+      body: JSON.stringify({ from: FROM, to: [email], subject: "رمز تفعيل بريدك في Riggilha", html }),
     });
     if (!res.ok) {
       console.error("[email] verification error", res.status, await res.text().catch(() => ""));
@@ -66,7 +66,7 @@ export async function sendOrderEmail(input: {
 <html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>طلبك ${esc(order.number)}</title></head>
 <body style="margin:0;padding:24px;background:#0b1120;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#e2e8f0">
 <div style="max-width:560px;margin:0 auto;background:#111a2e;border:1px solid #1f2b45;border-radius:20px;padding:28px">
-  <p style="margin:0 0 6px;font-size:13px;color:#26d0a3;font-weight:700">زاجل</p>
+  <p style="margin:0 0 6px;font-size:13px;color:#26d0a3;font-weight:700">Riggilha</p>
   <h1 style="margin:0 0 8px;font-size:22px;color:#ffffff">شكرًا لك، ${esc(order.buyerName)}</h1>
   <p style="margin:0 0 20px;font-size:14px;line-height:26px;color:#94a3b8">
     تم استلام مبلغ <strong style="color:#ffffff">${esc(money(total, order.currency))}</strong> لطلبك من
@@ -86,7 +86,7 @@ export async function sendOrderEmail(input: {
   </p>
   <p style="margin:0;font-size:12px;line-height:22px;color:#64748b">
     ${seller.whatsapp ? `للدعم عبر واتساب: ${esc(seller.whatsapp)}<br>` : ""}
-    هذا بريد آلي من زاجل. لا تشارك مفتاح الترخيص مع الآخرين.
+    هذا بريد آلي من Riggilha. لا تشارك مفتاح الترخيص مع الآخرين.
   </p>
 </div>
 </body></html>`;

@@ -28,7 +28,7 @@ export default async function Payouts() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <Stat label="إجمالي المبيعات" value={money(gross, seller.currency)} />
-        <Stat label={`عمولة زاجل (${seller.commission}٪) + المسوّقون`} value={money(fee, seller.currency)} />
+        <Stat label={`عمولة Riggilha (${seller.commission}٪) + المسوّقون`} value={money(fee, seller.currency)} />
         <Stat label="متاح للسحب" value={money(available, seller.currency)} hint="تحويل خلال يومي عمل" />
       </div>
 

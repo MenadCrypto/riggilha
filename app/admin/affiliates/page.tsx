@@ -24,20 +24,20 @@ export default async function AdminAffiliates() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card p-5">
-          <p className="text-xs font-bold text-slate-400">السوّقو البائع</p>
+          <p className="text-xs font-bold text-slate-400">مسوّقو المنصة</p>
           <p className="mt-2 text-2xl font-black text-white">{num(platform.length)}</p>
         </div>
         <div className="card p-5">
-          <p className="text-xs font-bold text-slate-400">السوّقو البائع</p>
+          <p className="text-xs font-bold text-slate-400">مسوّقو المتاجر</p>
           <p className="mt-2 text-2xl font-black text-white">{num(store.length)}</p>
         </div>
         <div className="card p-5">
-          <p className="text-xs font-bold text-slate-400">البائع مستصق</p>
+          <p className="text-xs font-bold text-slate-400">مبيعات من مسوّقين</p>
           <p className="mt-2 text-2xl font-black text-white">{num(totalSales)}</p>
         </div>
         <div className="card p-5">
-          <p className="text-xs font-bold text-slate-400">ال٨ائع الترجر بنسب يحددها البائع</p>
-          <p className="mt-2 text-2xl font-black text-white">{num(totalEarnings);}</p>
+          <p className="text-xs font-bold text-slate-400">عمولات مستحقة (مجمّعة)</p>
+          <p className="mt-2 text-2xl font-black text-gold">{num(totalEarnings)}</p>
           <p className="mt-1 text-[11px] text-slate-500">مجموع بعملات مختلفة، للمقارنة فقط</p>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default async function AdminAffiliates() {
                       <p className="text-[10px] text-slate-500" dir="ltr">{a.email}</p>
                     </td>
                     <td className="p-3 text-xs text-slate-300">
-                      {seller ? seller.name : <span className="text-mint">منصة زاجل</span>}
+                      {seller ? seller.name : <span className="text-mint">منصة Riggilha</span>}
                     </td>
                     <td className="p-3">
                       <code className="rounded-lg bg-ink/60 px-2 py-1 font-mono text-[11px] text-mint">{a.code}</code>

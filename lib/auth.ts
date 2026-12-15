@@ -4,9 +4,9 @@ import { redirect } from "next/navigation";
 import { readDB } from "./db";
 import type { Affiliate, Seller } from "./types";
 
-const COOKIE = "zajel_session";
-const BUYER_COOKIE = "zajel_purchases";
-const SECRET = process.env.ZAJEL_SECRET ?? "zajel-dev-secret-do-not-use-in-production";
+const COOKIE = "riggilha_session";
+const BUYER_COOKIE = "riggilha_purchases";
+const SECRET = process.env.RIGGILHA_SECRET ?? "riggilha-dev-secret-do-not-use-in-production";
 
 export function hashPassword(password: string) {
   const salt = crypto.randomBytes(16).toString("hex");

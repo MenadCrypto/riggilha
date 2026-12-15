@@ -11,7 +11,7 @@ export function Logo({ size = "md" }: { size?: "sm" | "md" }) {
         ز
       </span>
       <span className={`font-black tracking-tight text-white ${size === "sm" ? "text-lg" : "text-2xl"}`}>
-        زاجل
+        Riggilha
       </span>
     </Link>
   );

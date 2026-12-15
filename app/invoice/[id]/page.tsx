@@ -41,7 +41,7 @@ export default async function Invoice({ params }: { params: Promise<{ id: string
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#0a3d33] font-black text-white">ز</span>
               <div>
                 <p className="text-lg font-black leading-tight">{seller.name}</p>
-                <p className="text-[11px] text-slate-500">متجر على منصة زاجل · zajel.example/store/{seller.handle}</p>
+                <p className="text-[11px] text-slate-500">متجر على منصة Riggilha · riggilha.example/store/{seller.handle}</p>
               </div>
             </div>
             <p className="mt-3 max-w-xs text-[11px] leading-5 text-slate-500">{seller.bio}</p>
@@ -119,7 +119,7 @@ export default async function Invoice({ params }: { params: Promise<{ id: string
         </div>
 
         <p className="mt-6 border-t border-slate-100 pt-3 text-center text-[10px] text-slate-400">
-          منتج رقمي غير قابل للإرجاع بعد التحميل. هذه الفاتورة صادرة إلكترونيًا من منصة زاجل.
+          منتج رقمي غير قابل للإرجاع بعد التحميل. هذه الفاتورة صادرة إلكترونيًا من منصة Riggilha.
         </p>
       </div>
     </div>

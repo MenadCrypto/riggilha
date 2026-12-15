@@ -25,7 +25,7 @@ export default async function PartnerDashboard() {
       <header className="sticky top-0 z-40 border-b border-line/60 bg-ink/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
           <div className="flex items-center gap-2">
-            <Link href="/" className="text-lg font-black text-white">زاجل</Link>
+            <Link href="/" className="text-lg font-black text-white">Riggilha</Link>
             <Badge tone="mint">لوحة المسوّق</Badge>
           </div>
           <div className="flex items-center gap-3">
@@ -42,7 +42,7 @@ export default async function PartnerDashboard() {
           <div>
             <h1 className="text-2xl font-black text-white">أهلًا، {affiliate.name} 👋</h1>
             <p className="muted mt-1">
-              {seller ? `برنامج عمولة متجر ${seller.name}` : "برنامج عمولة منصة زاجل"} · {percent}٪ لكل بيع
+              {seller ? `برنامج عمولة متجر ${seller.name}` : "برنامج عمولة منصة Riggilha"} · {percent}٪ لكل بيع
             </p>
           </div>
           <Badge tone={affiliate.status === "active" ? "mint" : "rose"}>

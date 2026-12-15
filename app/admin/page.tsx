@@ -54,7 +54,7 @@ export default async function AdminOverview() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-white">مركز إدارة زاجل</h1>
+          <h1 className="text-2xl font-black text-white">مركز إدارة Riggilha</h1>
           <p className="muted mt-1">كل المتاجر والطلبات والمنتجات في مكان واحد.</p>
         </div>
         <Badge tone="gold">حساب المالك</Badge>

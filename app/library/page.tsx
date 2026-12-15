@@ -18,7 +18,7 @@ export default async function Library() {
       <SiteHeader />
       <div className="mx-auto max-w-4xl px-5 py-12">
         <h1 className="text-3xl font-black text-white">مشترياتي</h1>
-        <p className="muted mt-1">كل ما اشتريته على زاجل في هذا المتصفح. رابطان التحميل مفاتيح الترخيص محفوظة هنا.</p>
+        <p className="muted mt-1">كل ما اشتريته على Riggilha في هذا المتصفح. رابطان التحميل مفاتيح الترخيص محفوظة هنا.</p>
 
         {orders.length === 0 ? (
           <div className="mt-8">

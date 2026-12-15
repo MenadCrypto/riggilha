@@ -50,7 +50,7 @@ export default function Home() {
                     <span className="h-2.5 w-2.5 rounded-full bg-gold/70" />
                     <span className="h-2.5 w-2.5 rounded-full bg-mint/70" />
                   </div>
-                  <span className="rounded-lg bg-white/5 px-3 py-1 text-[10px] text-slate-400">zajel.example/store/noonstudio</span>
+                  <span className="rounded-lg bg-white/5 px-3 py-1 text-[10px] text-slate-400">riggilha.example/store/noonstudio</span>
                 </div>
                 <div className="grid grid-cols-3 gap-3">
                   {[
@@ -114,7 +114,7 @@ export default function Home() {
       {/* features */}
       <section id="features" className="mx-auto max-w-7xl px-5 py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <Badge tone="gold">ما يميّز زاجل</Badge>
+          <Badge tone="gold">ما يميّز Riggilha</Badge>
           <h2 className="h-section mt-4">منصة عربية تشبهك… لا تشبه غيرك</h2>
           <p className="muted mt-3">
             بنينا كل شيء من جديد للسوق العربي: من الطباعة العربية إلى التحصيل المحلي، بدل ترجمة أدوات أجنبية.
@@ -146,7 +146,7 @@ export default function Home() {
             <Badge tone="mint">مدفوعات محلية</Badge>
             <h2 className="h-section mt-4">اقبض كما يقبض العربي</h2>
             <p className="muted mt-3">
-              الإسلام والدفع الدولي مشكلة قديمة. زاجل يفهم البطاقة المحلية، والمحفظة، وكود الدفع النقدي، والتحويل
+              الإسلام والدفع الدولي مشكلة قديمة. Riggilha يفهم البطاقة المحلية، والمحفظة، وكود الدفع النقدي، والتحويل
               البنكي، والتقسيط.
             </p>
             <div className="mt-6 space-y-3">
@@ -200,7 +200,7 @@ export default function Home() {
         <div className="mb-8 flex items-end justify-between">
           <div>
             <h2 className="h-section">منتجات يبيعها العرب اليوم</h2>
-            <p className="muted mt-2">أمثلة حقيقية من متاجر على زاجل.</p>
+            <p className="muted mt-2">أمثلة حقيقية من متاجر على Riggilha.</p>
           </div>
           <Link href="/explore" className="hidden text-sm font-bold text-mint hover:underline sm:block">كل المنتجات ←</Link>
         </div>
@@ -346,7 +346,7 @@ export default function Home() {
           ))}
         </div>
         <div className="border-t border-line/60 py-5 text-center text-[11px] text-slate-500">
-          © ٢٠٢٦ زاجل — كل الحقوق محفوظة. منصة جزائرية. الأسعار بعملة كل متجر، والضريبة تُطبّق حسب بلد البائع.
+          © ٢٠٢٦ Riggilha — كل الحقوق محفوظة. منصة جزائرية. الأسعار بعملة كل متجر، والضريبة تُطبّق حسب بلد البائع.
         </div>
       </footer>
     </div>

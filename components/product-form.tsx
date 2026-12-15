@@ -51,7 +51,7 @@ export default function ProductForm({
             </div>
           </div>
           <p className="mt-3 rounded-xl border border-line bg-white/[0.03] p-3 text-[11px] leading-6 text-slate-400">
-            زاجل ينشئ لكل مشترٍ مفتاح ترخيص تلقائيًا، ويرسل الرابط عبر البريد وواتساب بعد تأكيد الدفع.
+            Riggilha ينشئ لكل مشترٍ مفتاح ترخيص تلقائيًا، ويرسل الرابط عبر البريد وواتساب بعد تأكيد الدفع.
           </p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function ProductForm({
               <input name="price" type="number" min={0} step={1} defaultValue={product?.price ?? 99} className="field" required />
             </div>
             <div>
-              <label className="label">الععر قبل الخصم (اختياري)</label>
+              <label className="label">السعر قبل الخصم (اختياري)</label>
               <input name="compareAt" type="number" min={0} step={1} defaultValue={product?.compareAt ?? ""} className="field" />
             </div>
             <div>

@@ -35,7 +35,7 @@ export type Seller = {
   status: "active" | "suspended";
   /** Platform commission on each paid order, in percent. 0 when the store pays a subscription. */
   commission: number;
-  /** How the store pays zajel: a percent of profits, or a fixed subscription. */
+  /** How the store pays riggilha: a percent of profits, or a fixed subscription. */
   billingPlan: BillingPlan;
   /** Paid period. null when the store uses the commission plan. */
   subscriptionPeriod: SubscriptionPeriod | null;

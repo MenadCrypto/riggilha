@@ -1,6 +1,6 @@
-# إعداد نشر زاجل على Fly.io (خادم Node مع قرص دائم).
+# إعداد نشر Riggilha على Fly.io (خادم Node مع قرص دائم).
 # غيّر app إلى اسم تريده، واجعل المناطق قريبة من مستخدميك.
-app = "zajel"
+app = "riggilha"
 primary_region = "cdg" # باريس: أقرب منطقة أوروبية للمغرب الكبير
 kill_signal = "SIGINT"
 kill_timeout = 5
@@ -33,5 +33,5 @@ kill_timeout = 5
 
 # القرص الدائم: قاعدة البيانات .data/db.json والصور المرفوعة تبقى بعد إعادة التشغيل.
 [mounts]
-  source = "zajel_data"
+  source = "riggilha_data"
   destination = "/app/.data"

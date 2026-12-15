@@ -35,7 +35,7 @@ export default async function Overview() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-black text-white">أهلًا، {seller.name} 👋</h1>
-          <p className="muted mt-1">هذا ملخص أداء متجرك على زاجل.</p>
+          <p className="muted mt-1">هذا ملخص أداء متجرك على Riggilha.</p>
         </div>
         <Link href="/dashboard/products/new" className="btn-primary">+ منتج جديد</Link>
       </div>

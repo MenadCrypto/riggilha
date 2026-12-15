@@ -196,7 +196,7 @@ export default async function Verify({
             </div>
 
             <p className="rounded-xl border border-line bg-white/[0.03] p-3 text-[11px] leading-6 text-slate-400">
-              تُحفظ الصور في خادم زاجل ولا يراها إلا المالك. تصلح مرة واحدة للتحقق، ويمكنك طلب حذفها عبر واتساب.
+              تُحفظ الصور في خادم Riggilha ولا يراها إلا المالك. تصلح مرة واحدة للتحقق، ويمكنك طلب حذفها عبر واتساب.
             </p>
             <button className="btn-primary px-6 py-3 text-sm">إرسال الوثائق للتحقق</button>
           </form>

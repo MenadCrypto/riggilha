@@ -17,7 +17,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         </p>
         <div className="card mt-8 max-w-sm p-4">
           <p className="text-xs font-bold text-mint">حساب تجريبي جاهز</p>
-          <p className="mt-2 font-mono text-xs text-slate-300">demo@zajel.example</p>
+          <p className="mt-2 font-mono text-xs text-slate-300">demo@riggilha.example</p>
           <p className="font-mono text-xs text-slate-300">demo1234</p>
         </div>
       </div>
@@ -28,7 +28,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         {error && (
           <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
             {error === "suspended"
-              ? "متجرك موقوف. تواصل مع إدارة زاجل لمراجعة الحساب."
+              ? "متجرك موقوف. تواصل مع إدارة Riggilha لمراجعة الحساب."
               : "البريد أو كلمة المرور غير صحيحة."}
           </div>
         )}

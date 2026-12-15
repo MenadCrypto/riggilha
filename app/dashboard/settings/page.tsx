@@ -23,7 +23,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
 
       <form action={changePlanAction} className="card mt-6 p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-300">طريقة الدفع لزاجل</h2>
+          <h2 className="text-sm font-bold text-slate-300">طريقة الدفع لRiggilha</h2>
           <span className="text-[11px] font-bold text-mint">
             {onSubscription ? `اشتراك ${seller.subscriptionPeriod === "yearly" ? "سنوي" : seller.subscriptionPeriod === "halfYear" ? "نصف سنوي" : "شهري"} نشط` : `عمولة ${seller.commission}٪ على الأرباح`}
           </span>
@@ -71,7 +71,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
             </div>
             <div>
               <label className="label">رابط المتجر</label>
-              <input value={`zajel.example/store/${seller.handle}`} readOnly className="field text-left opacity-60" dir="ltr" />
+              <input value={`riggilha.example/store/${seller.handle}`} readOnly className="field text-left opacity-60" dir="ltr" />
             </div>
             <div>
               <label className="label">نبذة عن المتجر</label>

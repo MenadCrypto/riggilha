@@ -91,7 +91,7 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
             <div className="mt-6 flex flex-wrap gap-2">
               <Link href={`/invoice/${order.id}`} className="btn-ghost flex-1">🧾 عرض الفاتورة</Link>
               <a
-                href={`https://wa.me/?text=${encodeURIComponent(`اشتريت ${product.title} من ${seller.name} على زاجل ✓`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`اشتريت ${product.title} من ${seller.name} على Riggilha ✓`)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-ghost flex-1"

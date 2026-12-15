@@ -133,7 +133,7 @@ export default async function Checkout({
                 {livePayments ? "الانتقال إلى الدفع الآمن" : "تأكيد الدفع"}
               </button>
               <p className="mt-3 text-center text-[10px] leading-5 text-slate-500">
-                بتأكيدك أنت توافق على شروط زاجل. البيع نهائي للمنتجات الرقمية بعد التحميل.
+                بتأكيدك أنت توافق على شروط Riggilha. البيع نهائي للمنتجات الرقمية بعد التحميل.
               </p>
             </div>
           </aside>

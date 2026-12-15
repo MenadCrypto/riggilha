@@ -37,7 +37,7 @@ export async function sendSmsCode(phone: string, code: string): Promise<boolean>
       body: JSON.stringify({
         projectId: SMS_PROJECT,
         to: phone,
-        message: `زاجل: رمز تفعيل هاتفك هو ${code}. صالح ١٥ دقيقة.`,
+        message: `Riggilha: رمز تفعيل هاتفك هو ${code}. صالح ١٥ دقيقة.`,
       }),
     });
     if (!res.ok) {

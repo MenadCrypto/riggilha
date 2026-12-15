@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "زاجل — منصة بيع المنتجات الرقمية للوطن العربي",
+  title: "Riggilha — منصة بيع المنتجات الرقمية للوطن العربي",
   description:
-    "زاجل منصة عربية لبيع المنتجات الرقمية: متجر جاهز، دفع بمدى وفوري وزين كاش، تسليم فوري على واتساب، وفاتورة ضريبية متوافقة مع الزكاة والضريبة.",
+    "Riggilha منصة عربية لبيع المنتجات الرقمية: متجر جاهز، دفع بمدى وفوري وزين كاش، تسليم فوري على واتساب، وفاتورة ضريبية متوافقة مع الزكاة والضريبة.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

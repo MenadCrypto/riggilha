@@ -25,7 +25,7 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
       </div>
 
       <div className="card p-8">
-        <h2 className="text-2xl font-black text-white">ابدأ البيع على زاجل</h2>
+        <h2 className="text-2xl font-black text-white">ابدأ البيع على Riggilha</h2>
         <p className="muted mt-1">بلا بطاقة ائتمانية.</p>
         {error && (
           <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
@@ -40,7 +40,7 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
           <div>
             <label className="label">رابط المتجر (اختياري)</label>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500">zajel.example/store/</span>
+              <span className="text-xs text-slate-500">riggilha.example/store/</span>
               <input name="handle" className="field" placeholder="noonstudio" />
             </div>
           </div>
